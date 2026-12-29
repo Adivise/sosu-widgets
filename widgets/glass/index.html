@@ -168,9 +168,9 @@
         if (d.imageFile !== lastImg) {
           lastImg = d.imageFile;
           if (d.imageFile) {
-            const u = '/image?t=' + Date.now();
-            artEl.innerHTML = '<img src="' + u + '" alt="">';
-            bleedEl.style.backgroundImage = 'url(' + u + ')';
+            const t = Date.now();
+            artEl.innerHTML = '<img src="/image?t=' + t + '" alt="">';
+            bleedEl.style.backgroundImage = 'url(/image?t=' + t + ')';
           } else {
             artEl.innerHTML = ph;
             bleedEl.style.backgroundImage = 'none';
