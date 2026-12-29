@@ -1,7 +1,8 @@
 {
   "name": "Outline",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "360x84",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "440x76",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Ultra-slim wireframe pill with circular art and full-height progress sweep."
 }

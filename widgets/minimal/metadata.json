@@ -1,7 +1,8 @@
 {
   "name": "Minimal",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "340x134",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "420x88",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Boxless floating typography with a crisp left rule for clean game overlays."
 }

@@ -3,280 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Retro Theme</title>
+  <title>Now Playing - Retro</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #020617;
-      --panel: linear-gradient(135deg, #1f2937, #111827);
-      --text: #f9fafb;
-      --muted: #e5e7eb;
-      --accent-a: #f97316;
-      --accent-b: #22c55e;
-    }
     body {
-      font-family: 'Press Start 2P', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: transparent;
-      color: var(--text);
-      padding: 16px;
-      overflow: hidden;
-      width: 500px;
+      width: 420px;
       height: 150px;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #1f1a17;
+      padding: 8px;
     }
-    @keyframes arcadePulse {
-      0%, 100% { 
-        box-shadow: 0 0 0 3px #0b1120, 0 12px 0 #020617, 0 0 30px rgba(34, 197, 94, 0.6);
-      }
-      50% { 
-        box-shadow: 0 0 0 3px #0b1120, 0 12px 0 #020617, 0 0 45px rgba(34, 197, 94, 0.9);
-      }
-    }
-    @keyframes pixelShift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-1px); }
-    }
-    @keyframes retroGlow {
-      0%, 100% { text-shadow: 2px 2px 0 #000, 0 0 20px rgba(249, 115, 22, 0.6); }
-      50% { text-shadow: 2px 2px 0 #000, 0 0 30px rgba(249, 115, 22, 0.9); }
-    }
-    .container {
+    .hidden { display: none !important; }
+    .shell {
       position: relative;
+      height: 134px;
+      background: linear-gradient(180deg, #2d2926 0%, #1c1917 100%);
+      border: 2px solid #44403c;
+      border-radius: 10px;
+      padding: 10px 12px 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .screw { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #57534e; box-shadow: inset 0 1px 1px #000; }
+    .screw.tl { top: 6px; left: 6px; }
+    .screw.tr { top: 6px; right: 6px; }
+    .screw.bl { bottom: 6px; left: 6px; }
+    .screw.br { bottom: 6px; right: 6px; }
+    .label {
+      background: #f5efe0;
+      border-radius: 5px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 18px 20px;
-      border-radius: 4px;
-      background: 
-        linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, transparent 50%),
-        linear-gradient(225deg, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
-        linear-gradient(135deg, #1f2937, #111827);
-      border: 3px solid #22c55e;
-      box-shadow:
-        0 0 0 3px #0b1120,
-        0 12px 0 #020617,
-        0 0 30px rgba(34, 197, 94, 0.6);
-      min-width: 360px;
+      gap: 10px;
+      border-top: 4px solid #ea580c;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    }
+    .jcard {
+      width: 44px;
+      height: 44px;
+      border-radius: 3px;
       overflow: hidden;
-      animation: arcadePulse 3s ease-in-out infinite;
-    }
-    .scan {
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(rgba(15, 23, 42, 0.7) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.3) 1px, transparent 1px);
-      background-size: 100% 3px, 3px 100%;
-      opacity: 0.4;
-      pointer-events: none;
-      animation: pixelShift 0.3s steps(2) infinite;
-    }
-    #album-art {
-      width: 72px;
-      height: 72px;
-      background: 
-        linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, transparent 100%),
-        #020617;
-      border: 3px solid #f97316;
+      background: #d6cfc2;
+      border: 1px solid #a8a29e;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 
-        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
-        inset 2px 2px 0 rgba(249, 115, 22, 0.2),
-        0 0 25px rgba(249, 115, 22, 0.5);
-      image-rendering: pixelated;
-      animation: retroGlow 2s ease-in-out infinite;
+      color: #78716c;
+      font-size: 10px;
+      font-weight: 700;
     }
-    #album-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .info {
-      flex: 1;
-      min-width: 0;
-    }
-    .label {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: #22c55e;
-      margin-bottom: 6px;
-      text-shadow: 2px 2px 0 #000, 0 0 15px rgba(34, 197, 94, 0.7);
-    }
+    .jcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .text { flex: 1; min-width: 0; }
     #title {
-      font-size: 11px;
-      margin-bottom: 4px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1c1917;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #f9fafb;
-      text-shadow: 2px 2px 0 #000, 0 0 10px rgba(249, 249, 251, 0.5);
+      line-height: 1.2;
     }
     #artist {
-      font-size: 9px;
-      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #57534e;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 6px;
-      text-shadow: 1px 1px 0 #000;
+      margin-top: 2px;
     }
-    .meta-row {
+    .side {
+      font-family: 'Consolas', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ea580c;
+      border: 1.5px solid #ea580c;
+      padding: 2px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .deck-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px;
+    }
+    .window {
+      flex: 1;
+      height: 40px;
+      background: #0c0a09;
+      border: 1.5px solid #44403c;
+      border-radius: 20px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
-    #time {
-      font-size: 9px;
-      color: #e5e7eb;
-      text-shadow: 1px 1px 0 #000;
+    .reel {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px dashed #d6d3d1;
+      background: radial-gradient(circle, #1c1917 34%, #57534e 36%, #57534e 60%, transparent 62%);
+      flex-shrink: 0;
+      animation: spin 2.8s linear infinite;
     }
-    .status {
-      font-size: 9px;
-      color: #22c55e;
-      text-transform: uppercase;
-      text-shadow: 1px 1px 0 #000, 0 0 12px rgba(34, 197, 94, 0.8);
-      padding: 2px 6px;
-      border: 2px solid #22c55e;
-      background: rgba(34, 197, 94, 0.1);
-      box-shadow: inset 0 0 10px rgba(34, 197, 94, 0.2);
-    }
-    .progress {
-      width: 100%;
-      font-size: 9px;
-      margin-top: 6px;
-      color: #e5e7eb;
-      text-shadow: 1px 1px 0 #000;
-    }
-    #progress-bar {
-      display: inline-block;
-      margin-left: 4px;
-      color: #f97316;
-      text-shadow: 
-        1px 1px 0 #000,
-        0 0 15px rgba(249, 115, 22, 0.9);
-      animation: retroGlow 1.5s ease-in-out infinite;
-    }
-    .waiting {
-      font-family: 'Press Start 2P', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 10px;
-      padding: 18px;
+    .paused .reel, .idle .reel { animation-play-state: paused; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .tape-track {
+      flex: 1;
+      height: 8px;
+      background: #292524;
       border-radius: 4px;
-      background: 
-        linear-gradient(135deg, rgba(34, 197, 94, 0.05), transparent),
-        #020617;
-      border: 3px solid #22c55e;
-      color: #e5e7eb;
-      min-width: 360px;
-      box-shadow:
-        0 0 0 3px #0b1120,
-        0 12px 0 #020617,
-        0 0 25px rgba(34, 197, 94, 0.5);
-      text-transform: uppercase;
-      text-shadow: 2px 2px 0 #000, 0 0 10px rgba(229, 231, 235, 0.5);
+      overflow: hidden;
+      border: 1px solid #44403c;
+    }
+    .tape-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+      transition: width 0.25s linear;
+    }
+    .counter {
+      font-family: 'Consolas', monospace;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: #f5efe0;
+      background: #0c0a09;
+      border: 1px solid #44403c;
+      border-radius: 4px;
+      padding: 6px 8px;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div id="waiting" class="waiting">Insert music to continue...</div>
-  <div id="container" class="container" style="display: none;">
-    <div class="scan"></div>
-    <div id="album-art">★</div>
-    <div class="info">
-      <div class="label">Now Playing</div>
-      <div id="title">Song Title</div>
-      <div id="artist">Artist Name</div>
-      <div class="meta-row">
-        <div class="status" id="status">Playing</div>
-        <div id="time">0:00 / 0:00</div>
+  <div id="shell" class="shell idle">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <span class="screw bl"></span><span class="screw br"></span>
+    <div class="label">
+      <div id="art" class="jcard">C-90</div>
+      <div class="text">
+        <div id="title">NO CASSETTE LOADED</div>
+        <div id="artist">Insert track to begin playback</div>
       </div>
-      <div class="progress">
-        [<span id="progress-bar">....................</span>]
+      <div id="side" class="side">A</div>
+    </div>
+    <div class="deck-row">
+      <div class="window">
+        <div class="reel"></div>
+        <div class="tape-track"><div id="progress" class="tape-fill"></div></div>
+        <div class="reel"></div>
       </div>
+      <div id="time" class="counter">00:00</div>
     </div>
   </div>
-
   <script>
-    let ws;
-    let reconnectAttempts = 0;
-    const MAX_RECONNECT_DELAY = 10000;
-    let lastImageFile = null;
-    let isShowingContent = false;
-
+    const shellEl = document.getElementById('shell');
+    const artEl = document.getElementById('art');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const sideEl = document.getElementById('side');
+    const timeEl = document.getElementById('time');
+    const progressEl = document.getElementById('progress');
+    let lastImg = null, retry = 0;
+    function fmt(s) {
+      if (!s || s < 0) return '00:00';
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
     function connect() {
-      ws = new WebSocket('ws://' + window.location.host);
-
-      ws.onopen = () => {
-        reconnectAttempts = 0;
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (!data || !data.title) {
-          if (isShowingContent) {
-            document.getElementById('waiting').style.display = 'block';
-            document.getElementById('container').style.display = 'none';
-            isShowingContent = false;
-          }
+      const ws = new WebSocket('ws://' + window.location.host);
+      ws.onopen = () => { retry = 0; };
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (!d || !d.title) {
+          shellEl.classList.add('idle'); shellEl.classList.remove('paused');
+          titleEl.textContent = 'NO CASSETTE LOADED';
+          artistEl.textContent = 'Waiting for music...';
+          sideEl.textContent = 'IDLE';
+          timeEl.textContent = '00:00';
+          progressEl.style.width = '0%';
+          artEl.innerHTML = 'C-90'; lastImg = null;
           return;
         }
-
-        if (!isShowingContent) {
-          document.getElementById('waiting').style.display = 'none';
-          document.getElementById('container').style.display = 'flex';
-          isShowingContent = true;
+        shellEl.classList.remove('idle');
+        shellEl.classList.toggle('paused', Boolean(d.paused));
+        sideEl.textContent = d.paused ? 'PAUSE' : 'SIDE A';
+        titleEl.textContent = d.title;
+        artistEl.textContent = d.artist || 'Unknown Artist';
+        if (d.imageFile !== lastImg) {
+          lastImg = d.imageFile;
+          artEl.innerHTML = d.imageFile ? '<img src="/image?t=' + Date.now() + '" alt="">' : 'C-90';
         }
-
-        document.getElementById('title').textContent = data.title || 'Unknown';
-        document.getElementById('artist').textContent = data.artist || 'Unknown Artist';
-
-        const albumArt = document.getElementById('album-art');
-        if (data.imageFile !== lastImageFile) {
-          lastImageFile = data.imageFile;
-          if (data.imageFile) {
-            albumArt.innerHTML = '<img src="/image?t=' + Date.now() + '" alt="Album Art">';
-          } else {
-            albumArt.innerHTML = '★';
-          }
-        }
-
-        const formatTime = (s) => {
-          const mins = Math.floor(s / 60);
-          const secs = Math.floor(s % 60);
-          return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        };
-
-        if (data.currentTime !== undefined && data.duration) {
-          document.getElementById('time').textContent =
-            formatTime(data.currentTime) + ' / ' + formatTime(data.duration);
-          const pct = Math.max(0, Math.min(1, data.currentTime / data.duration));
-          const totalBlocks = 20;
-          const filled = Math.round(totalBlocks * pct);
-          const bar = '#'.repeat(filled) + '.'.repeat(totalBlocks - filled);
-          document.getElementById('progress-bar').textContent = bar;
-        }
+        const cur = Number(d.currentTime) || 0, dur = Number(d.duration) || 0;
+        timeEl.textContent = fmt(cur) + '/' + fmt(dur);
+        progressEl.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + '%' : '0%';
       };
-
-      ws.onerror = (error) => {
-        console.error('[Retro Theme] WebSocket error:', error);
-      };
-
-      ws.onclose = () => {
-        reconnectAttempts++;
-        const delay = Math.min(1000 * reconnectAttempts, MAX_RECONNECT_DELAY);
-        setTimeout(connect, delay);
-      };
+      ws.onclose = () => { retry++; setTimeout(connect, Math.min(1000 * retry, 10000)); };
     }
-
     connect();
   </script>
 </body>
 </html>
-

@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,19 +7,26 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="widget container">
-    <div class="halo"></div>
-    <div class="vinyl-wrap">
-      <div class="vinyl">
-        <div class="center-art">
-          <img id="art" src="" alt="album art" style="display:none">
-        </div>
+  <div id="waiting" class="waiting">NO RECORD SPINNING</div>
+  <div id="widget" class="widget hidden">
+    <div class="sleeve-group">
+      <div class="disc">
+        <div class="disc-grooves"></div>
+        <div id="label-art" class="disc-label"></div>
+        <div class="spindle"></div>
+      </div>
+      <div id="sleeve-art" class="sleeve">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
       </div>
     </div>
-    <div class="info">
-      <div class="title" id="title">—</div>
-      <div class="artist" id="artist">—</div>
-      <div class="time" id="time">0:00 / 0:00</div>
+    <div class="panel">
+      <div class="badge-row">
+        <span id="rpm" class="rpm">33 RPM</span>
+        <span id="time" class="time">0:00 / 0:00</span>
+      </div>
+      <div id="title" class="title">Track</div>
+      <div id="artist" class="artist">Artist</div>
+      <div class="needle-track"><div id="progress" class="needle-fill"></div></div>
     </div>
   </div>
   <script src="script.js"></script>

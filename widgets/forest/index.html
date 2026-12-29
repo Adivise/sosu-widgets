@@ -3,253 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Forest Theme</title>
+  <title>Now Playing - Forest</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #022c22;
-      --panel: linear-gradient(145deg, #022c22, #064e3b);
-      --text: #dcfce7;
-      --muted: #bbf7d0;
-      --accent-a: #22c55e;
-      --accent-b: #16a34a;
-    }
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      width: 430px;
+      height: 132px;
       background: transparent;
-      color: var(--text);
-      padding: 16px;
       overflow: hidden;
-      width: 500px;
-      height: 150px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: #1b2e22;
+      padding: 10px;
     }
-    .container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 0% 0%, rgba(34, 197, 94, 0.4), transparent 55%),
-                  radial-gradient(circle at 100% 100%, rgba(21, 128, 61, 0.5), transparent 55%),
-                  #022c22;
-      border: 1px solid rgba(74, 222, 128, 0.7);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.9),
-        0 0 30px rgba(22, 163, 74, 0.5);
-      min-width: 360px;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .leaves {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 10% 30%, rgba(34, 197, 94, 0.4) 2px, transparent 0),
-        radial-gradient(circle at 80% 70%, rgba(74, 222, 128, 0.4) 2px, transparent 0);
-      background-size: 120px 120px;
-      opacity: 0.7;
-      mix-blend-mode: screen;
-      pointer-events: none;
-      z-index: 0;
-    }
-    #album-art {
-      width: 80px;
-      height: 80px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #16a34a, #22c55e);
+    .hidden { display: none !important; }
+    .waiting {
+      height: 112px;
+      background: #f2efe4;
+      border: 1.5px solid #2d4a36;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
-      overflow: hidden;
-      border: 1px solid rgba(187, 247, 208, 0.9);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.8),
-        0 0 26px rgba(34, 197, 94, 0.6);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #4a6b54;
+    }
+    .tag {
       position: relative;
-      z-index: 1;
+      height: 112px;
+      background: #f2efe4;
+      border: 1.5px solid #2d4a36;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(18, 34, 24, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 16px;
+    }
+    .tag::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(45, 74, 54, 0.22);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .art {
+      width: 76px;
+      height: 76px;
+      border-radius: 26px 6px 26px 6px;
+      overflow: hidden;
       flex-shrink: 0;
+      background: #dce5d8;
+      border: 1.5px solid #2d4a36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d4a36;
     }
-    #album-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art svg { width: 26px; height: 26px; }
     .info {
       flex: 1;
       min-width: 0;
-      position: relative;
-      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #bbf7d0;
-      margin-bottom: 4px;
-    }
-    #title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ecfdf5;
-    }
-    #artist {
-      font-size: 14px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    .meta-row {
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4a6b54;
     }
-    #time {
-      font-size: 12px;
-      color: #bbf7d0;
-      font-family: 'Consolas', 'Courier New', monospace;
+    #time { font-family: 'Consolas', monospace; font-variant-numeric: tabular-nums; }
+    #title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #16291d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
-    .status {
-      font-size: 12px;
-      color: #bbf7d0;
-      font-weight: 600;
+    #artist {
+      font-size: 12.5px;
+      color: #4a6b54;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .progress {
-      width: 100%;
-      height: 6px;
-      background: rgba(6, 78, 59, 0.9);
+    .stem {
+      margin-top: 7px;
+      height: 4px;
+      background: #d7dfd1;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 8px;
-      border: 1px solid rgba(74, 222, 128, 0.8);
     }
-    .progress span {
+    .stem span {
       display: block;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
-      box-shadow:
-        0 0 20px rgba(34, 197, 94, 0.9),
-        0 0 18px rgba(22, 163, 74, 0.8);
-      transition: width 0.25s ease;
+      background: #2d6a4f;
+      border-radius: 999px;
+      transition: width 0.25s linear;
     }
-    .waiting {
-      position: relative;
-      text-align: center;
-      padding: 22px;
-      color: #dcfce7;
-      background: #022c22;
-      border-radius: 18px;
-      border: 1px solid rgba(34, 197, 94, 0.7);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.95),
-        0 0 26px rgba(22, 163, 74, 0.6);
-      min-width: 360px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
+    .paused .stem span { background: #84998b; }
   </style>
 </head>
 <body>
-  <div id="waiting" class="waiting">Waiting for music...</div>
-  <div id="container" class="container" style="display: none;">
-    <div class="leaves"></div>
-    <div id="album-art">🌲</div>
+  <div id="waiting" class="waiting">Quiet canopy...</div>
+  <div id="tag" class="tag hidden">
+    <div id="art" class="art">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    </div>
     <div class="info">
-      <div class="label">Forest Session</div>
-      <div id="title">Song Title</div>
-      <div id="artist">Artist Name</div>
-      <div class="meta-row">
-        <div class="status" id="status">Live</div>
-        <div id="time">0:00 / 0:00</div>
-      </div>
-      <div class="progress"><span id="progress-bar"></span></div>
+      <div class="header"><span id="state">Field Note</span><span id="time">0:00 / 0:00</span></div>
+      <div id="title">Track</div>
+      <div id="artist">Artist</div>
+      <div class="stem"><span id="progress"></span></div>
     </div>
   </div>
-
   <script>
-    let ws;
-    let reconnectAttempts = 0;
-    const MAX_RECONNECT_DELAY = 10000;
-    let lastImageFile = null;
-    let isShowingContent = false;
-
-    function connect() {
-      ws = new WebSocket('ws://' + window.location.host);
-
-      ws.onopen = () => {
-        reconnectAttempts = 0;
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (!data || !data.title) {
-          if (isShowingContent) {
-            document.getElementById('waiting').style.display = 'block';
-            document.getElementById('container').style.display = 'none';
-            isShowingContent = false;
-          }
-          return;
-        }
-
-        if (!isShowingContent) {
-          document.getElementById('waiting').style.display = 'none';
-          document.getElementById('container').style.display = 'flex';
-          isShowingContent = true;
-        }
-
-        document.getElementById('title').textContent = data.title || 'Unknown';
-        document.getElementById('artist').textContent = data.artist || 'Unknown Artist';
-
-        const albumArt = document.getElementById('album-art');
-        if (data.imageFile !== lastImageFile) {
-          lastImageFile = data.imageFile;
-          if (data.imageFile) {
-            albumArt.innerHTML = '<img src="/image?t=' + Date.now() + '" alt="Album Art">';
-          } else {
-            albumArt.innerHTML = '🌲';
-          }
-        }
-
-        const formatTime = (s) => {
-          const mins = Math.floor(s / 60);
-          const secs = Math.floor(s % 60);
-          return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        };
-
-        if (data.currentTime !== undefined && data.duration) {
-          document.getElementById('time').textContent =
-            formatTime(data.currentTime) + ' / ' + formatTime(data.duration);
-          const pct = Math.max(0, Math.min(100, (data.currentTime / data.duration) * 100));
-          document.getElementById('progress-bar').style.width = pct + '%';
-        }
-      };
-
-      ws.onerror = (error) => {
-        console.error('[Forest Theme] WebSocket error:', error);
-      };
-
-      ws.onclose = () => {
-        reconnectAttempts++;
-        const delay = Math.min(1000 * reconnectAttempts, MAX_RECONNECT_DELAY);
-        setTimeout(connect, delay);
-      };
+    const waitingEl = document.getElementById('waiting');
+    const tagEl = document.getElementById('tag');
+    const artEl = document.getElementById('art');
+    const stateEl = document.getElementById('state');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const timeEl = document.getElementById('time');
+    const progressEl = document.getElementById('progress');
+    const ph = artEl.innerHTML;
+    let lastImg = null, retry = 0;
+    function fmt(s) {
+      if (!s || s < 0) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     }
-
+    function connect() {
+      const ws = new WebSocket('ws://' + window.location.host);
+      ws.onopen = () => { retry = 0; };
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (!d || !d.title) { waitingEl.classList.remove('hidden'); tagEl.classList.add('hidden'); return; }
+        waitingEl.classList.add('hidden'); tagEl.classList.remove('hidden');
+        tagEl.classList.toggle('paused', Boolean(d.paused));
+        stateEl.textContent = d.paused ? 'Paused' : 'Playing';
+        titleEl.textContent = d.title;
+        artistEl.textContent = d.artist || 'Unknown Artist';
+        if (d.imageFile !== lastImg) {
+          lastImg = d.imageFile;
+          artEl.innerHTML = d.imageFile ? '<img src="/image?t=' + Date.now() + '" alt="">' : ph;
+        }
+        const cur = Number(d.currentTime) || 0, dur = Number(d.duration) || 0;
+        timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+        progressEl.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + '%' : '0%';
+      };
+      ws.onclose = () => { retry++; setTimeout(connect, Math.min(1000 * retry, 10000)); };
+    }
     connect();
   </script>
 </body>
 </html>
-

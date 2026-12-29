@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Prism Theme</title>
+  <title>Now Playing - Prism</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="waiting" class="waiting">Waiting for music...</div>
-  <div id="container" class="container" style="display: none;">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="glow glow-c"></div>
-    <div id="album-art">◇</div>
-    <div class="info">
-      <div class="label">Prism</div>
-      <div id="title">Song Title</div>
-      <div id="artist">Artist Name</div>
-      <div class="meta-row">
-        <div class="status" id="status">Live</div>
-        <div id="time">0:00 / 0:00</div>
+  <div id="waiting" class="waiting">PRISM // STANDBY</div>
+  <div id="card" class="card hidden">
+    <div class="spectrum-edge"></div>
+    <div class="art-wrap">
+      <div id="art" class="art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 3 21 19 3 19"/></svg>
       </div>
-      <div class="progress"><span id="progress-bar"></span></div>
+    </div>
+    <div class="info">
+      <div class="kicker">
+        <span id="state">PLAYING</span>
+        <span id="time">0:00 / 0:00</span>
+      </div>
+      <div id="title">Track</div>
+      <div id="artist">Artist</div>
+      <div class="bar"><div id="progress" class="bar-fill"></div></div>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

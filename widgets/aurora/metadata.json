@@ -1,7 +1,8 @@
 {
   "name": "Aurora",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "360x136",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "440x148",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Full-bleed artwork banner with dark scrim and drifting northern-lights ribbon."
 }

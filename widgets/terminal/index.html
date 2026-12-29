@@ -3,271 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Terminal Theme</title>
+  <title>Now Playing - Terminal</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #020617;
-      --panel: #020617;
-      --border: #22c55e;
-      --text: #e5e7eb;
-      --muted: #6b7280;
-      --accent: #22c55e;
-    }
     body {
-      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+      width: 460px;
+      height: 136px;
       background: transparent;
-      color: var(--text);
-      padding: 12px 16px;
       overflow: hidden;
-      width: 500px;
-      height: 150px;
+      font-family: 'Cascadia Mono', 'JetBrains Mono', 'Consolas', monospace;
+      color: #d4d4d8;
+      padding: 6px;
     }
-    @keyframes scanline {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(100%); }
-    }
-    @keyframes flicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.98; }
-    }
-    @keyframes terminalGlow {
-      0%, 100% { 
-        box-shadow: 0 0 30px rgba(0, 0, 0, 0.95), 0 0 35px rgba(34, 197, 94, 0.6), inset 0 0 40px rgba(34, 197, 94, 0.08);
-      }
-      50% { 
-        box-shadow: 0 0 35px rgba(0, 0, 0, 0.95), 0 0 45px rgba(34, 197, 94, 0.8), inset 0 0 50px rgba(34, 197, 94, 0.12);
-      }
-    }
-    .container {
-      position: relative;
+    .hidden { display: none !important; }
+    .win {
+      height: 124px;
+      background: #0c0e11;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      overflow: hidden;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: 
-        radial-gradient(circle at 5% 5%, rgba(34, 197, 94, 0.15), transparent 50%),
-        radial-gradient(circle at 95% 95%, rgba(34, 197, 94, 0.25), transparent 55%),
-        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1), transparent 70%),
-        #020617;
-      border: 1.5px solid rgba(34, 197, 94, 0.9);
-      box-shadow:
-        0 0 30px rgba(0, 0, 0, 0.95),
-        0 0 35px rgba(34, 197, 94, 0.6),
-        inset 0 0 40px rgba(34, 197, 94, 0.08);
-      min-width: 360px;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .titlebar {
+      height: 24px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #8b949e;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 8px; height: 8px; border-radius: 50%; background: #30363d; }
+    .dots span:first-child { background: #3fb950; }
+    .paused .dots span:first-child { background: #d29922; }
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      min-height: 0;
+    }
+    .lines {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
       overflow: hidden;
-      animation: terminalGlow 3s ease-in-out infinite, flicker 4s ease-in-out infinite;
     }
-    .container::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, 
-        transparent,
-        rgba(34, 197, 94, 0.6) 50%,
-        transparent
-      );
-      animation: scanline 3s linear infinite;
-      pointer-events: none;
-      opacity: 0.5;
+    .k { color: #3fb950; flex-shrink: 0; }
+    .v { color: #e6edf3; overflow: hidden; text-overflow: ellipsis; }
+    .v.muted { color: #8b949e; }
+    .bar-row {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #3fb950;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
     }
-    .prompt {
-      color: var(--accent);
-      font-weight: 600;
-      text-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    .bar-row .t { color: #8b949e; flex-shrink: 0; }
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 12px;
+      background: #3fb950;
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blink 1s steps(1) infinite;
     }
-    .divider {
-      margin: 4px 0 6px;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(34, 197, 94, 0.9), transparent);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
-    }
-    #album-art {
-      width: 52px;
-      height: 52px;
-      border-radius: 6px;
-      border: 1.5px solid rgba(34, 197, 94, 0.9);
+    .paused .cursor { animation: none; opacity: 0.35; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .art {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border: 1px solid #30363d;
+      background: #161b22;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      margin-top: 4px;
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 
-        0 0 20px rgba(34, 197, 94, 0.4),
-        inset 0 0 15px rgba(34, 197, 94, 0.1);
-      background: rgba(2, 6, 23, 0.8);
-    }
-    #album-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .info {
-      flex: 1;
-      min-width: 0;
-    }
-    .line {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .line-muted {
-      color: var(--muted);
-    }
-    .label {
-      color: var(--accent);
-      text-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
-    }
-    #title {
-      color: #e5e7eb;
-      text-shadow: 0 0 4px rgba(229, 231, 235, 0.3);
-    }
-    #artist {
-      color: #9ca3af;
-    }
-    #time {
-      color: #a7f3d0;
-      text-shadow: 0 0 4px rgba(167, 243, 208, 0.4);
-    }
-    .progress {
-      margin-top: 6px;
+      color: #3fb950;
       font-size: 11px;
-      color: #22c55e;
-      text-shadow: 0 0 5px rgba(34, 197, 94, 0.5);
     }
-    .bar-bg {
-      display: inline-block;
-      width: 22ch;
-      border: 1.5px solid rgba(34, 197, 94, 0.8);
-      padding: 1px 2px;
-      margin-left: 4px;
-      background: rgba(0, 0, 0, 0.4);
-      box-shadow: 
-        inset 0 0 10px rgba(34, 197, 94, 0.2),
-        0 0 8px rgba(34, 197, 94, 0.3);
-    }
-    #progress-bar {
-      display: inline-block;
-      text-align: left;
-      color: #bbf7d0;
-      text-shadow: 0 0 8px rgba(187, 247, 208, 0.8);
-    }
-    .waiting {
-      font-size: 13px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(2, 6, 23, 0.95);
-      border: 1.5px solid rgba(34, 197, 94, 0.6);
-      color: #9ca3af;
-      min-width: 360px;
-      box-shadow:
-        0 0 30px rgba(0, 0, 0, 0.95),
-        0 0 20px rgba(34, 197, 94, 0.4);
-      animation: flicker 5s ease-in-out infinite;
+    .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .waiting-msg {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #8b949e;
     }
   </style>
 </head>
 <body>
-  <div id="waiting" class="waiting">$ waiting for music...</div>
-  <div id="container" class="container" style="display: none;">
-    <div id="album-art">♪</div>
-    <div class="info">
-      <div class="line"><span class="prompt">➜</span> <span class="line-muted">now-playing</span></div>
-      <div class="divider"></div>
-      <div class="line"><span class="label">title</span><span class="line-muted">:</span> <span id="title">Song Title</span></div>
-      <div class="line"><span class="label">artist</span><span class="line-muted">:</span> <span id="artist">Artist Name</span></div>
-      <div class="line"><span class="label">time</span><span class="line-muted">:</span> <span id="time">0:00 / 0:00</span></div>
-      <div class="line progress"><span class="label">progress</span><span class="line-muted">:</span>
-        <span class="bar-bg"><span id="progress-bar">----------------------</span></span>
+  <div id="win" class="win">
+    <div class="titlebar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div>sosu-player --tty0</div>
+      <div id="state">IDLE</div>
+    </div>
+    <div id="waiting" class="waiting-msg"><span class="k">$</span>&nbsp;awaiting audio stream<span class="cursor"></span></div>
+    <div id="content" class="content hidden">
+      <div class="lines">
+        <div class="row"><span class="k">TRACK </span><span id="title" class="v">-</span></div>
+        <div class="row"><span class="k">ARTIST</span><span id="artist" class="v muted">-</span></div>
+        <div class="bar-row">
+          <span id="ascii-bar">[................]</span>
+          <span id="time" class="t">0:00/0:00</span>
+        </div>
       </div>
+      <div id="art" class="art">NO ART</div>
     </div>
   </div>
-
   <script>
-    let ws;
-    let reconnectAttempts = 0;
-    const MAX_RECONNECT_DELAY = 10000;
-    let lastImageFile = null;
-    let isShowingContent = false;
-
-    function connect() {
-      ws = new WebSocket('ws://' + window.location.host);
-
-      ws.onopen = () => {
-        reconnectAttempts = 0;
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (!data || !data.title) {
-          if (isShowingContent) {
-            document.getElementById('waiting').style.display = 'block';
-            document.getElementById('container').style.display = 'none';
-            isShowingContent = false;
-          }
-          return;
-        }
-
-        if (!isShowingContent) {
-          document.getElementById('waiting').style.display = 'none';
-          document.getElementById('container').style.display = 'flex';
-          isShowingContent = true;
-        }
-
-        document.getElementById('title').textContent = data.title || 'Unknown';
-        document.getElementById('artist').textContent = data.artist || 'Unknown Artist';
-
-        const albumArt = document.getElementById('album-art');
-        if (data.imageFile !== lastImageFile) {
-          lastImageFile = data.imageFile;
-          if (data.imageFile) {
-            albumArt.innerHTML = '<img src="/image?t=' + Date.now() + '" alt="Album Art">';
-          } else {
-            albumArt.innerHTML = '♪';
-          }
-        }
-
-        const formatTime = (s) => {
-          const mins = Math.floor(s / 60);
-          const secs = Math.floor(s % 60);
-          return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        };
-
-        if (data.currentTime !== undefined && data.duration) {
-          document.getElementById('time').textContent =
-            formatTime(data.currentTime) + ' / ' + formatTime(data.duration);
-          const pct = Math.max(0, Math.min(1, data.currentTime / data.duration));
-          const totalBlocks = 22;
-          const filled = Math.round(totalBlocks * pct);
-          const bar = '#'.repeat(filled) + '-'.repeat(totalBlocks - filled);
-          document.getElementById('progress-bar').textContent = bar;
-        }
-      };
-
-      ws.onerror = (error) => {
-        console.error('[Terminal Theme] WebSocket error:', error);
-      };
-
-      ws.onclose = () => {
-        reconnectAttempts++;
-        const delay = Math.min(1000 * reconnectAttempts, MAX_RECONNECT_DELAY);
-        setTimeout(connect, delay);
-      };
+    const winEl = document.getElementById('win');
+    const waitingEl = document.getElementById('waiting');
+    const contentEl = document.getElementById('content');
+    const stateEl = document.getElementById('state');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const barEl = document.getElementById('ascii-bar');
+    const timeEl = document.getElementById('time');
+    const artEl = document.getElementById('art');
+    let lastImg = null, retry = 0;
+    function fmt(s) {
+      if (!s || s < 0) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     }
-
+    function makeBar(pct) {
+      const total = 18;
+      const filled = Math.round((pct / 100) * total);
+      return '[' + '#'.repeat(filled) + '-'.repeat(total - filled) + ']';
+    }
+    function connect() {
+      const ws = new WebSocket('ws://' + window.location.host);
+      ws.onopen = () => { retry = 0; };
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (!d || !d.title) {
+          waitingEl.classList.remove('hidden'); contentEl.classList.add('hidden');
+          stateEl.textContent = 'IDLE'; winEl.classList.remove('paused'); return;
+        }
+        waitingEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+        winEl.classList.toggle('paused', Boolean(d.paused));
+        stateEl.textContent = d.paused ? 'PAUSED' : 'PLAYING';
+        titleEl.textContent = d.title;
+        artistEl.textContent = d.artist || 'unknown';
+        if (d.imageFile !== lastImg) {
+          lastImg = d.imageFile;
+          artEl.innerHTML = d.imageFile ? '<img src="/image?t=' + Date.now() + '" alt="">' : 'NO ART';
+        }
+        const cur = Number(d.currentTime) || 0, dur = Number(d.duration) || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        barEl.textContent = makeBar(pct);
+        timeEl.textContent = fmt(cur) + '/' + fmt(dur);
+      };
+      ws.onclose = () => { retry++; setTimeout(connect, Math.min(1000 * retry, 10000)); };
+    }
     connect();
   </script>
 </body>
 </html>
-

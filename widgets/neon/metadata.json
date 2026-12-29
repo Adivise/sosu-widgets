@@ -1,7 +1,8 @@
 {
   "name": "Neon",
-  "version": "1.1",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "500x150",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "440x124",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Dual-tube neon signboard with circular cover and animated 5-bar equalizer."
 }

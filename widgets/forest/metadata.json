@@ -1,7 +1,8 @@
 {
   "name": "Forest",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "360x136",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "430x132",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Warm parchment botanical field tag with leaf-shaped cover and serif title."
 }

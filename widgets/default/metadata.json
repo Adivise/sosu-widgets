@@ -1,7 +1,8 @@
 {
   "name": "Default",
-  "version": "1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "500x150",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "460x112",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Matte studio strip with flush-left artwork and hairline bottom progress."
 }

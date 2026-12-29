@@ -1,7 +1,8 @@
 {
   "name": "Retro",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "360x128",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "420x150",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Analog cassette shell with spinning tape reels and paper label strip."
 }

@@ -3,271 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Midnight Theme</title>
+  <title>Now Playing - Midnight</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #020617;
-      --panel: linear-gradient(145deg, #020617, #020617, #020617);
-      --card: #020617;
-      --text: #e5e7eb;
-      --muted: #6b7280;
-      --accent-a: #6366f1;
-      --accent-b: #10b981;
-    }
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      width: 340px;
+      height: 180px;
       background: transparent;
-      color: var(--text);
-      padding: 16px;
       overflow: hidden;
-      width: 500px;
-      height: 150px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: #e2e8f0;
+      padding: 8px;
     }
-    .container {
-      position: relative;
+    .hidden { display: none !important; }
+    .card {
+      height: 164px;
+      border-radius: 14px;
+      background: #0b1021;
+      border: 1px solid #1e2948;
+      overflow: hidden;
       display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+    .waiting {
+      height: 164px;
+      border-radius: 14px;
+      background: #0b1021;
+      border: 1px solid #1e2948;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 18px;
-      padding: 18px 22px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 0% 0%, rgba(55, 65, 81, 0.4), transparent 60%),
-                  radial-gradient(circle at 100% 100%, rgba(17, 24, 39, 0.9), transparent 60%),
-                  #020617;
-      border: 1px solid rgba(75, 85, 99, 0.8);
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.9),
-        0 0 34px rgba(15, 23, 42, 0.9);
-      min-width: 360px;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .hero {
+      position: relative;
+      height: 86px;
+      background: #131c36;
       overflow: hidden;
-      isolation: isolate;
-    }
-    .stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 10% 20%, rgba(248, 250, 252, 0.7) 1px, transparent 0),
-        radial-gradient(circle at 80% 10%, rgba(248, 250, 252, 0.5) 1px, transparent 0),
-        radial-gradient(circle at 40% 80%, rgba(248, 250, 252, 0.6) 1px, transparent 0),
-        radial-gradient(circle at 70% 60%, rgba(248, 250, 252, 0.35) 1px, transparent 0);
-      background-size: 140px 140px;
-      opacity: 0.6;
-      z-index: 0;
-    }
-    #album-art {
-      width: 80px;
-      height: 80px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 20% 0%, rgba(248, 250, 252, 0.3), transparent 60%),
-                  linear-gradient(135deg, #0f172a, #020617);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
-      overflow: hidden;
-      border: 1px solid rgba(75, 85, 99, 0.8);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(15, 23, 42, 0.9);
-      position: relative;
-      z-index: 1;
-      flex-shrink: 0;
+      color: #475569;
     }
-    #album-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      position: relative;
-      z-index: 1;
-    }
-    .info {
-      flex: 1;
-      min-width: 0;
-      position: relative;
-      z-index: 1;
-    }
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: rgba(148, 163, 184, 0.95);
-      margin-bottom: 4px;
-    }
-    #title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #f9fafb;
-    }
-    #artist {
-      font-size: 14px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    #time {
-      font-size: 12px;
-      color: #9ca3af;
-      font-family: 'Consolas', 'Courier New', monospace;
-      letter-spacing: 0.12em;
-    }
-    .status {
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .moon-pill {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: rgba(11, 16, 33, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-family: 'Consolas', monospace;
+      font-variant-numeric: tabular-nums;
+      color: #cbd5e1;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: #e5e7eb;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      gap: 5px;
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #22c55e;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    .seam {
+      height: 3px;
+      background: #1e2948;
     }
-    .progress {
-      width: 100%;
-      height: 5px;
-      background: rgba(15, 23, 42, 0.95);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-      border: 1px solid rgba(55, 65, 81, 0.9);
-    }
-    .progress span {
-      display: block;
+    .seam-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
-      box-shadow:
-        0 0 14px rgba(99, 102, 241, 0.8),
-        0 0 14px rgba(16, 185, 129, 0.7);
-      transition: width 0.25s ease;
+      background: #818cf8;
+      transition: width 0.25s linear;
     }
-    .waiting {
-      position: relative;
-      text-align: center;
-      padding: 24px;
-      color: #e5e7eb;
-      background: #020617;
-      border-radius: 18px;
-      border: 1px solid rgba(55, 65, 81, 0.9);
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.95),
-        0 0 30px rgba(15, 23, 42, 0.9);
-      min-width: 360px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .paused .seam-fill { background: #475569; }
+    .meta {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    #title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #artist {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   </style>
 </head>
 <body>
-  <div id="waiting" class="waiting">Waiting for music...</div>
-  <div id="container" class="container" style="display: none;">
-    <div class="stars"></div>
-    <div id="album-art">🌙</div>
-    <div class="info">
-      <div class="label">Midnight Session</div>
-      <div id="title">Song Title</div>
-      <div id="artist">Artist Name</div>
-      <div class="meta-row">
-        <div class="status"><span class="status-dot"></span><span id="status">Live</span></div>
-        <div id="time">0:00 / 0:00</div>
+  <div id="waiting" class="waiting">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <span>Midnight Idle</span>
+  </div>
+  <div id="card" class="card hidden">
+    <div class="hero">
+      <div id="art" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </div>
-      <div class="progress"><span id="progress-bar"></span></div>
+      <div class="moon-pill">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="#818cf8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="time">0:00 / 0:00</span>
+      </div>
+    </div>
+    <div class="seam"><div id="progress" class="seam-fill"></div></div>
+    <div class="meta">
+      <div id="title">Track</div>
+      <div id="artist">Artist</div>
     </div>
   </div>
-
   <script>
-    let ws;
-    let reconnectAttempts = 0;
-    const MAX_RECONNECT_DELAY = 10000;
-    let lastImageFile = null;
-    let isShowingContent = false;
-
-    function connect() {
-      ws = new WebSocket('ws://' + window.location.host);
-
-      ws.onopen = () => {
-        reconnectAttempts = 0;
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (!data || !data.title) {
-          if (isShowingContent) {
-            document.getElementById('waiting').style.display = 'block';
-            document.getElementById('container').style.display = 'none';
-            isShowingContent = false;
-          }
-          return;
-        }
-
-        if (!isShowingContent) {
-          document.getElementById('waiting').style.display = 'none';
-          document.getElementById('container').style.display = 'flex';
-          isShowingContent = true;
-        }
-
-        document.getElementById('title').textContent = data.title || 'Unknown';
-        document.getElementById('artist').textContent = data.artist || 'Unknown Artist';
-
-        const albumArt = document.getElementById('album-art');
-        if (data.imageFile !== lastImageFile) {
-          lastImageFile = data.imageFile;
-          if (data.imageFile) {
-            albumArt.innerHTML = '<img src="/image?t=' + Date.now() + '" alt="Album Art">';
-          } else {
-            albumArt.innerHTML = '🌙';
-          }
-        }
-
-        const formatTime = (s) => {
-          const mins = Math.floor(s / 60);
-          const secs = Math.floor(s % 60);
-          return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        };
-
-        if (data.currentTime !== undefined && data.duration) {
-          document.getElementById('time').textContent =
-            formatTime(data.currentTime) + ' / ' + formatTime(data.duration);
-          const pct = Math.max(0, Math.min(100, (data.currentTime / data.duration) * 100));
-          document.getElementById('progress-bar').style.width = pct + '%';
-        }
-      };
-
-      ws.onerror = (error) => {
-        console.error('[Midnight Theme] WebSocket error:', error);
-      };
-
-      ws.onclose = () => {
-        reconnectAttempts++;
-        const delay = Math.min(1000 * reconnectAttempts, MAX_RECONNECT_DELAY);
-        setTimeout(connect, delay);
-      };
+    const waitingEl = document.getElementById('waiting');
+    const cardEl = document.getElementById('card');
+    const artEl = document.getElementById('art');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const timeEl = document.getElementById('time');
+    const progressEl = document.getElementById('progress');
+    const ph = artEl.innerHTML;
+    let lastImg = null, retry = 0;
+    function fmt(s) {
+      if (!s || s < 0) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     }
-
+    function connect() {
+      const ws = new WebSocket('ws://' + window.location.host);
+      ws.onopen = () => { retry = 0; };
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (!d || !d.title) { waitingEl.classList.remove('hidden'); cardEl.classList.add('hidden'); return; }
+        waitingEl.classList.add('hidden'); cardEl.classList.remove('hidden');
+        cardEl.classList.toggle('paused', Boolean(d.paused));
+        titleEl.textContent = d.title;
+        artistEl.textContent = d.artist || 'Unknown Artist';
+        if (d.imageFile !== lastImg) {
+          lastImg = d.imageFile;
+          artEl.innerHTML = d.imageFile ? '<img src="/image?t=' + Date.now() + '" alt="">' : ph;
+        }
+        const cur = Number(d.currentTime) || 0, dur = Number(d.duration) || 0;
+        timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+        progressEl.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + '%' : '0%';
+      };
+      ws.onclose = () => { retry++; setTimeout(connect, Math.min(1000 * retry, 10000)); };
+    }
     connect();
   </script>
 </body>
 </html>
-

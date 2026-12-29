@@ -3,316 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now Playing - Sunrise Theme</title>
+  <title>Now Playing - Sunrise</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #0f172a;
-      --panel: linear-gradient(135deg, #7c2d12, #be123c, #1d4ed8);
-      --card: #020617;
-      --text: #fdf2f8;
-      --muted: #fecaca;
-      --accent-a: #f97316;
-      --accent-b: #fb7185;
-    }
     body {
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      width: 460px;
+      height: 136px;
       background: transparent;
-      color: var(--text);
-      padding: 16px;
-      width: 500px;
-      height: 150px;
       overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: #291811;
+      padding: 10px;
     }
-    @keyframes sunrise {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
-      50% { transform: translateY(-5px) scale(1.08); opacity: 1; }
-    }
-    @keyframes glow {
-      0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.95), 0 0 40px rgba(251, 113, 133, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
-      50% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95), 0 0 50px rgba(251, 113, 133, 1), inset 0 2px 4px rgba(255, 255, 255, 0.3); }
-    }
-    @keyframes warmPulse {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; }
-    }
-    .container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: 
-        radial-gradient(circle at 10% 10%, rgba(251, 113, 133, 0.6), transparent 55%),
-        radial-gradient(circle at 90% 90%, rgba(249, 115, 22, 0.5), transparent 60%),
-        radial-gradient(circle at 50% 50%, rgba(234, 88, 12, 0.2), transparent 75%),
-        linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #0f172a 100%);
-      border: 1.5px solid rgba(254, 202, 202, 0.7);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.85),
-        0 0 45px rgba(251, 113, 133, 0.6),
-        inset 0 1px 0 rgba(254, 249, 195, 0.25);
-      min-width: 360px;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .horizon {
-      position: absolute;
-      inset: 50% -25% -50%;
-      background: 
-        radial-gradient(ellipse at 50% 0%, rgba(253, 224, 171, 1), transparent 50%),
-        radial-gradient(ellipse at 50% 10%, rgba(251, 113, 133, 0.8), transparent 60%),
-        radial-gradient(ellipse at 50% 20%, rgba(249, 115, 22, 0.6), transparent 65%);
-      opacity: 0.9;
-      mix-blend-mode: screen;
-      z-index: 0;
-      animation: sunrise 6s ease-in-out infinite;
-      filter: blur(2px);
-    }
-    #album-art {
-      width: 80px;
-      height: 80px;
-      border-radius: 999px;
-      background: 
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3), transparent 70%),
-        radial-gradient(circle at 50% 20%, #fed7aa, #fb7185);
+    .hidden { display: none !important; }
+    .waiting {
+      height: 116px;
+      background: #fff4e6;
+      border-radius: 14px;
+      border: 1.5px solid #d97706;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
-      overflow: hidden;
-      border: 2.5px solid rgba(254, 249, 195, 0.95);
-      box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.85),
-        0 0 45px rgba(251, 113, 133, 0.9),
-        0 0 55px rgba(249, 115, 22, 0.6),
-        inset 0 2px 6px rgba(255, 255, 255, 0.4);
-      position: relative;
-      z-index: 1;
-      flex-shrink: 0;
-      animation: glow 4s ease-in-out infinite;
-    }
-    #album-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: 999px;
-      position: relative;
-      z-index: 1;
-    }
-    .info {
-      flex: 1;
-      min-width: 0;
-      position: relative;
-      z-index: 1;
-    }
-    .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: rgba(254, 249, 195, 0.95);
-      margin-bottom: 4px;
-    }
-    #title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #fefce8;
-      text-shadow: 0 2px 10px rgba(249, 115, 22, 0.6);
-    }
-    #artist {
-      font-size: 14px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    #time {
       font-size: 12px;
-      color: #fee2e2;
-      font-family: 'Consolas', 'Courier New', monospace;
-      letter-spacing: 0.14em;
-    }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #fef9c3;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      background: rgba(249, 115, 22, 0.2);
-      border-radius: 10px;
-      border: 1px solid rgba(254, 249, 195, 0.5);
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #fef9c3, #facc15);
-      box-shadow: 
-        0 0 18px rgba(250, 204, 21, 1),
-        0 0 8px rgba(250, 204, 21, 0.8);
-      animation: warmPulse 2s ease-in-out infinite;
-    }
-    .progress {
-      width: 100%;
-      height: 7px;
-      background: rgba(15, 23, 42, 0.95);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-      border: 1.5px solid rgba(254, 202, 202, 0.5);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
-    }
-    .progress span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f97316, #fb7185, #fbbf24);
-      box-shadow:
-        0 0 25px rgba(249, 115, 22, 0.9),
-        0 0 20px rgba(251, 113, 133, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transition: width 0.25s ease;
-      position: relative;
-    }
-    .progress span::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 50px;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
-    }
-    .waiting {
-      position: relative;
-      text-align: center;
-      padding: 24px;
-      color: #fefce8;
-      background: 
-        radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.3), transparent 70%),
-        linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
-      border-radius: 20px;
-      border: 1.5px solid rgba(254, 202, 202, 0.7);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.9),
-        0 0 40px rgba(251, 113, 133, 0.6),
-        inset 0 1px 0 rgba(254, 249, 195, 0.2);
-      min-width: 360px;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      animation: warmPulse 3s ease-in-out infinite;
+      color: #b45309;
     }
+    .ticket {
+      position: relative;
+      height: 116px;
+      display: flex;
+      filter: drop-shadow(0 10px 20px rgba(67, 20, 7, 0.28));
+    }
+    .stub {
+      width: 112px;
+      background: linear-gradient(160deg, #ea580c 0%, #f59e0b 100%);
+      border-radius: 14px 0 0 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      -webkit-mask: radial-gradient(circle at 100% 0, transparent 8px, #000 8.5px) top right / 100% 51% no-repeat,
+                    radial-gradient(circle at 100% 100%, transparent 8px, #000 8.5px) bottom right / 100% 51% no-repeat;
+      mask: radial-gradient(circle at 100% 0, transparent 8px, #000 8.5px) top right / 100% 51% no-repeat,
+            radial-gradient(circle at 100% 100%, transparent 8px, #000 8.5px) bottom right / 100% 51% no-repeat;
+    }
+    .art {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 247, 237, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff7ed;
+    }
+    .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art svg { width: 24px; height: 24px; }
+    .stub-time {
+      font-family: 'Consolas', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff7ed;
+    }
+    .main {
+      flex: 1;
+      min-width: 0;
+      background: #fff7ed;
+      border-radius: 0 14px 14px 0;
+      border-left: 2px dashed rgba(234, 88, 12, 0.45);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-mask: radial-gradient(circle at 0 0, transparent 8px, #000 8.5px) top left / 100% 51% no-repeat,
+                    radial-gradient(circle at 0 100%, transparent 8px, #000 8.5px) bottom left / 100% 51% no-repeat;
+      mask: radial-gradient(circle at 0 0, transparent 8px, #000 8.5px) top left / 100% 51% no-repeat,
+            radial-gradient(circle at 0 100%, transparent 8px, #000 8.5px) bottom left / 100% 51% no-repeat;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c2410c;
+    }
+    .track { min-width: 0; }
+    #title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #291811;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    #artist {
+      font-size: 12.5px;
+      color: #7c2d12;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .horizon {
+      height: 5px;
+      background: #fed7aa;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .horizon span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+    .paused .horizon span { background: #a8a29e; }
   </style>
 </head>
 <body>
-  <div id="waiting" class="waiting">Waiting for music...</div>
-  <div id="container" class="container" style="display: none;">
-    <div class="horizon"></div>
-    <div id="album-art">🌅</div>
-    <div class="info">
-      <div class="label">Morning Vibes</div>
-      <div id="title">Song Title</div>
-      <div id="artist">Artist Name</div>
-      <div class="meta-row">
-        <div class="status"><span class="status-dot"></span><span id="status">Live</span></div>
-        <div id="time">0:00 / 0:00</div>
+  <div id="waiting" class="waiting">Admit One // Waiting for Music</div>
+  <div id="ticket" class="ticket hidden">
+    <div class="stub">
+      <div id="art" class="art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </div>
-      <div class="progress"><span id="progress-bar"></span></div>
+      <div id="time" class="stub-time">0:00</div>
+    </div>
+    <div class="main">
+      <div class="top"><span id="state">Now Spinning</span><span id="dur">0:00</span></div>
+      <div class="track">
+        <div id="title">Track</div>
+        <div id="artist">Artist</div>
+      </div>
+      <div class="horizon"><span id="progress"></span></div>
     </div>
   </div>
-
   <script>
-    let ws;
-    let reconnectAttempts = 0;
-    const MAX_RECONNECT_DELAY = 10000;
-    let lastImageFile = null;
-    let isShowingContent = false;
-
-    function connect() {
-      ws = new WebSocket('ws://' + window.location.host);
-
-      ws.onopen = () => {
-        reconnectAttempts = 0;
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (!data || !data.title) {
-          if (isShowingContent) {
-            document.getElementById('waiting').style.display = 'block';
-            document.getElementById('container').style.display = 'none';
-            isShowingContent = false;
-          }
-          return;
-        }
-
-        if (!isShowingContent) {
-          document.getElementById('waiting').style.display = 'none';
-          document.getElementById('container').style.display = 'flex';
-          isShowingContent = true;
-        }
-
-        document.getElementById('title').textContent = data.title || 'Unknown';
-        document.getElementById('artist').textContent = data.artist || 'Unknown Artist';
-
-        const albumArt = document.getElementById('album-art');
-        if (data.imageFile !== lastImageFile) {
-          lastImageFile = data.imageFile;
-          if (data.imageFile) {
-            albumArt.innerHTML = '<img src="/image?t=' + Date.now() + '" alt="Album Art">';
-          } else {
-            albumArt.innerHTML = '🌅';
-          }
-        }
-
-        const formatTime = (s) => {
-          const mins = Math.floor(s / 60);
-          const secs = Math.floor(s % 60);
-          return mins + ':' + (secs < 10 ? '0' : '') + secs;
-        };
-
-        if (data.currentTime !== undefined && data.duration) {
-          document.getElementById('time').textContent =
-            formatTime(data.currentTime) + ' / ' + formatTime(data.duration);
-          const pct = Math.max(0, Math.min(100, (data.currentTime / data.duration) * 100));
-          document.getElementById('progress-bar').style.width = pct + '%';
-        }
-      };
-
-      ws.onerror = (error) => {
-        console.error('[Sunrise Theme] WebSocket error:', error);
-      };
-
-      ws.onclose = () => {
-        reconnectAttempts++;
-        const delay = Math.min(1000 * reconnectAttempts, MAX_RECONNECT_DELAY);
-        setTimeout(connect, delay);
-      };
+    const waitingEl = document.getElementById('waiting');
+    const ticketEl = document.getElementById('ticket');
+    const artEl = document.getElementById('art');
+    const stateEl = document.getElementById('state');
+    const titleEl = document.getElementById('title');
+    const artistEl = document.getElementById('artist');
+    const timeEl = document.getElementById('time');
+    const durEl = document.getElementById('dur');
+    const progressEl = document.getElementById('progress');
+    const ph = artEl.innerHTML;
+    let lastImg = null, retry = 0;
+    function fmt(s) {
+      if (!s || s < 0) return '0:00';
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     }
-
+    function connect() {
+      const ws = new WebSocket('ws://' + window.location.host);
+      ws.onopen = () => { retry = 0; };
+      ws.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        if (!d || !d.title) { waitingEl.classList.remove('hidden'); ticketEl.classList.add('hidden'); return; }
+        waitingEl.classList.add('hidden'); ticketEl.classList.remove('hidden');
+        ticketEl.classList.toggle('paused', Boolean(d.paused));
+        stateEl.textContent = d.paused ? 'Intermission' : 'Now Spinning';
+        titleEl.textContent = d.title;
+        artistEl.textContent = d.artist || 'Unknown Artist';
+        if (d.imageFile !== lastImg) {
+          lastImg = d.imageFile;
+          artEl.innerHTML = d.imageFile ? '<img src="/image?t=' + Date.now() + '" alt="">' : ph;
+        }
+        const cur = Number(d.currentTime) || 0, dur = Number(d.duration) || 0;
+        timeEl.textContent = fmt(cur);
+        durEl.textContent = fmt(dur);
+        progressEl.style.width = dur > 0 ? Math.min(100, (cur / dur) * 100) + '%' : '0%';
+      };
+      ws.onclose = () => { retry++; setTimeout(connect, Math.min(1000 * retry, 10000)); };
+    }
     connect();
   </script>
 </body>
 </html>
-

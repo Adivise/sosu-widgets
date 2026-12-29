@@ -1,8 +1,8 @@
 {
   "name": "Prism",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "500x150",
+  "resolution": "460x144",
   "authorLinks": "https://github.com/Adivise",
-  "description": "Glassmorphism prism theme with Noto font and neon accents."
+  "description": "Light optical acrylic card with chromatic top dispersion bar and tilted cover."
 }

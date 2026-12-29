@@ -1,7 +1,8 @@
 {
   "name": "Cyberwave",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Adivise",
-  "resolution": "380x152",
-  "authorLinks": "https://github.com/Adivise"
+  "resolution": "480x148",
+  "authorLinks": "https://github.com/Adivise",
+  "description": "Chamfered tactical HUD with 16-segment LED meter and right-hand reticle cover."
 }
