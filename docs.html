@@ -1,80 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sosu! Widgets — API Docs</title>
-<style>
-:root{--bg:#0f0f12;--card:#18181d;--border:#2a2a35;--text:#f3f3f7;--muted:#9a9aa8;--accent:#1db954;--blue:#4ea1ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:18px}
-h1{margin:0;font-size:24px}
-.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
-.nav{display:flex;gap:10px;flex-wrap:wrap}
-.nav a{color:var(--blue);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-.ep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
-.method{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(29,185,84,.18);color:var(--accent)}
-.method.ws{background:rgba(78,161,255,.18);color:var(--blue)}
-code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#e5e7eb}
-.desc{margin:0;color:var(--muted);font-size:14px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>sosu!(widgets) — API Docs</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #18181d;
+      --border: #2a2a35;
+      --text: #f3f3f7;
+      --muted: #9a9aa8;
+      --accent: #1db954;
+      --blue: #4ea1ff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0 0
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .nav a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card)
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px
+    }
+
+    .ep {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px
+    }
+
+    .method {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(29, 185, 84, .18);
+      color: var(--accent)
+    }
+
+    .method.ws {
+      background: rgba(78, 161, 255, .18);
+      color: var(--blue)
+    }
+
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      color: #e5e7eb
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>sosu! Widgets — API Docs</h1>
-      <p class="sub">Local HTTP &amp; WebSocket endpoints exposed by sosu! for OBS &amp; StreamLabs widgets</p>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>sosu!(widgets) — API Docs</h1>
+        <p class="sub">Local HTTP &amp; WebSocket endpoints exposed by sosu!(widgets) for OBS &amp; StreamLabs widgets</p>
+      </div>
+      <nav class="nav">
+        <a href="/widgets">Widgets Gallery</a>
+        <a href="/status">Status</a>
+        <a href="/json">Now Playing JSON</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <div class="ep"><span class="method ws">WS</span><code id="ep-ws"></code></div>
+      <p class="desc">Live now-playing WebSocket stream (also available at <code>/ws</code>). Emits the current song
+        JSON immediately upon connect and whenever playback state updates.</p>
     </div>
-    <nav class="nav">
-      <a href="/widgets">Widgets Gallery</a>
-      <a href="/status">Status</a>
-      <a href="/json">Now Playing JSON</a>
-    </nav>
-  </header>
 
-  <div class="card">
-    <div class="ep"><span class="method ws">WS</span><code id="ep-ws"></code></div>
-    <p class="desc">Live now-playing WebSocket stream (also available at <code>/ws</code>). Emits the current song JSON immediately upon connect and whenever playback state updates.</p>
-  </div>
+    <div class="card">
+      <div class="ep"><span class="method">GET</span><code id="ep-json"></code></div>
+      <p class="desc">Current playing song, metadata, and progress percentage in JSON format.</p>
+    </div>
 
-  <div class="card">
-    <div class="ep"><span class="method">GET</span><code id="ep-json"></code></div>
-    <p class="desc">Current playing song, metadata, and progress percentage in JSON format.</p>
-  </div>
+    <div class="card">
+      <div class="ep"><span class="method">GET</span><code id="ep-image"></code></div>
+      <p class="desc">Current song background / cover art image.</p>
+    </div>
 
-  <div class="card">
-    <div class="ep"><span class="method">GET</span><code id="ep-image"></code></div>
-    <p class="desc">Current song background / cover art image.</p>
-  </div>
+    <div class="card">
+      <div class="ep"><span class="method">GET</span><code id="ep-widget"></code></div>
+      <p class="desc">OBS / StreamLabs browser source URL for an installed widget theme.</p>
+    </div>
 
-  <div class="card">
-    <div class="ep"><span class="method">GET</span><code id="ep-widget"></code></div>
-    <p class="desc">OBS / StreamLabs browser source URL for an installed widget theme.</p>
-  </div>
+    <div class="card">
+      <div class="ep"><span class="method">GET</span><code id="ep-status"></code></div>
+      <p class="desc">Server health, uptime, version, and connected WebSocket client count.</p>
+    </div>
 
-  <div class="card">
-    <div class="ep"><span class="method">GET</span><code id="ep-status"></code></div>
-    <p class="desc">Server health, uptime, version, and connected WebSocket client count.</p>
+    <div class="card">
+      <div class="ep"><span class="method">GET</span><code id="ep-themes"></code></div>
+      <p class="desc">Theme gallery API: <code>?api=installed</code>, <code>?api=github</code>, or
+        <code>?action=download|delete|open&amp;name=&lt;theme&gt;</code>.</p>
+    </div>
   </div>
-
-  <div class="card">
-    <div class="ep"><span class="method">GET</span><code id="ep-themes"></code></div>
-    <p class="desc">Theme gallery API: <code>?api=installed</code>, <code>?api=github</code>, or <code>?action=download|delete|open&amp;name=&lt;theme&gt;</code>.</p>
-  </div>
-</div>
-<script>
-const base = location.origin;
-const wsProto = location.protocol === 'https:' ? 'wss://' : 'ws://';
-document.getElementById('ep-ws').textContent = `${wsProto}${location.host}/`;
-document.getElementById('ep-json').textContent = `${base}/json`;
-document.getElementById('ep-image').textContent = `${base}/image`;
-document.getElementById('ep-widget').textContent = `${base}/widget?theme=default`;
-document.getElementById('ep-status').textContent = `${base}/status`;
-document.getElementById('ep-themes').textContent = `${base}/widgets`;
-</script>
+  <script>
+    const base = location.origin;
+    const wsProto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    document.getElementById('ep-ws').textContent = `${wsProto}${location.host}/`;
+    document.getElementById('ep-json').textContent = `${base}/json`;
+    document.getElementById('ep-image').textContent = `${base}/image`;
+    document.getElementById('ep-widget').textContent = `${base}/widget?theme=default`;
+    document.getElementById('ep-status').textContent = `${base}/status`;
+    document.getElementById('ep-themes').textContent = `${base}/widgets`;
+  </script>
 </body>
+
 </html>

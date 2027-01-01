@@ -1,17 +1,31 @@
 {
   "id": "sosu-widgets",
-  "name": "sosu! Widgets",
+  "name": "sosu!(widgets)",
   "description": "Local HTTP & WebSocket server, live widget gallery, and OBS/StreamLabs now-playing theme manager.",
-  "kind": "widget",
-  "entry": "index.html",
   "apiVersion": 1,
-  "supportedOs": ["windows", "macos", "linux"],
-  "apis": ["widget-ws", "widget-json", "widget-image", "widget-themes"],
-  "settings": {
-    "service": "widget-server",
+  "kind": "widget",
+  "intents": ["playback.read", "storage.read", "storage.write"],
+  "service": {
     "defaultPort": 3737,
     "browsePath": "/widgets",
-    "docsPath": "/docs"
-  },
-  "actions": []
+    "docsPath": "/docs",
+    "routes": {
+      "/widgets": "index.html",
+      "/docs": "docs.html",
+      "/widget/*": "$DATA_DIR/themes/*"
+    },
+    "streams": {
+      "/": "playback.read",
+      "/ws": "playback.read"
+    },
+    "json": {
+      "/json": "playback.read"
+    },
+    "media": {
+      "/image": "playback.cover"
+    },
+    "seed": {
+      "widgets/default": "$DATA_DIR/themes/default"
+    }
+  }
 }
