@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sosu! Widgets</title>
+<style>
+:root{--bg:#0f0f12;--card:#18181d;--card-hover:#202028;--border:#2a2a35;--text:#f3f3f7;--muted:#9a9aa8;--accent:#1db954;--accent-hover:#1ed760;--danger:#e5484d;--blue:#4ea1ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:18px}
+h1{margin:0;font-size:24px;letter-spacing:-0.02em}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{color:var(--blue);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.nav a:hover{background:var(--card-hover)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}
+.section-head h2{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s}
+.card:hover{border-color:#3d3d4d}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-title{font-size:17px;font-weight:700;margin:0}
+.badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#262632;color:var(--muted);white-space:nowrap}
+.badge.installed{background:rgba(29,185,84,.18);color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);display:flex;align-items:center;flex-wrap:nowrap;gap:12px;white-space:nowrap;overflow:hidden}
+.meta span{overflow:hidden;text-overflow:ellipsis}
+.thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#111116;border:1px solid var(--border);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.live-tag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(15,15,18,.85);border:1px solid rgba(29,185,84,.45);color:var(--accent);display:inline-flex;align-items:center;gap:5px;pointer-events:none;z-index:2}
+.live-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.live-frame{position:absolute;left:50%;top:50%;border:0;pointer-events:none;transform-origin:center center;background:transparent}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:120}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:920px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.modal-head h3{margin:0;font-size:16px}
+.modal-body{padding:16px;background:#0b0b0e;display:flex;align-items:center;justify-content:center;min-height:260px;max-height:68vh;overflow:auto}
+.modal-live-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height:64vh;background:#111116;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.modal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--border)}
+.url-box{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#111116;border:1px solid var(--border);padding:8px 10px;border-radius:8px;color:#cfd0dc;word-break:break-all}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.actions-stack{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.actions-row{display:flex;gap:8px;width:100%}
+.actions-row > *{flex:1;justify-content:center}
+.actions-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.actions-row-3 > *{justify-content:center}
+button,.btn{appearance:none;border:1px solid var(--border);background:#23232e;color:var(--text);font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .15s,opacity .15s}
+button:hover,.btn:hover{background:#2d2d3a}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#08160d}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-danger{color:#ff8b8f;border-color:rgba(229,72,77,.35);background:rgba(229,72,77,.1)}
+.btn-danger:hover{background:rgba(229,72,77,.2)}
+.empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--border);border-radius:12px}
+.toast{position:fixed;right:20px;bottom:20px;background:#22222c;border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:10px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);transition:all .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>sosu! Widgets</h1>
+      <p class="sub">Browse, install, and manage now-playing widgets from GitHub</p>
+    </div>
+    <nav class="nav">
+      <a href="/docs">API Docs</a>
+      <a href="/status">Status</a>
+      <a href="/json">Now Playing JSON</a>
+      <a href="https://github.com/Adivise/sosu-widgets" target="_blank" rel="noreferrer">GitHub Repo</a>
+    </nav>
+  </header>
+
+  <div class="section-head">
+    <h2>Installed Widgets</h2>
+    <button id="openRootBtn">Open Widgets Folder</button>
+  </div>
+  <div id="installedGrid" class="grid"><div class="empty">Loading installed widgets...</div></div>
+
+  <div class="section-head">
+    <h2>Available on GitHub (Adivise/sosu-widgets)</h2>
+    <button id="refreshBtn">Refresh GitHub List</button>
+  </div>
+  <div id="githubGrid" class="grid"><div class="empty">Loading widgets from GitHub...</div></div>
+</div>
+<div id="previewModal" class="modal-backdrop" onclick="if(event.target===this)closePreview()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Widget Preview</h3>
+      <button onclick="closePreview()">Close</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <div id="modalActions" class="actions" style="margin-top:0"></div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const BASE = location.origin;
+let installedThemes = [];
+let githubThemes = [];
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function reloadInstalled() {
+  try {
+    const res = await fetch('/widgets?api=installed');
+    const data = await res.json();
+    if (data.success) {
+      installedThemes = data.themes || [];
+      renderInstalled();
+      renderGithub();
+    }
+  } catch (err) {
+    document.getElementById('installedGrid').innerHTML = `<div class="empty">Failed to load installed widgets: ${esc(err.message)}</div>`;
+  }
+}
+
+function parseRes(resStr, fbW, fbH) {
+  const m = String(resStr || '').match(/(\d+)\s*[xX×]\s*(\d+)/);
+  if (m) {
+    const w = parseInt(m[1], 10), h = parseInt(m[2], 10);
+    if (w > 0 && h > 0) return [w, h];
+  }
+  return [fbW, fbH];
+}
+
+function scaleLiveFrames() {
+  document.querySelectorAll('.live-thumb, .modal-live-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('.live-frame');
+    if (!iframe) return;
+    const w = Number(iframe.dataset.w) || 480;
+    const h = Number(iframe.dataset.h) || 180;
+    const cw = wrap.clientWidth;
+    const ch = wrap.clientHeight;
+    if (!cw || !ch) return;
+    const pad = wrap.classList.contains('modal-live-wrap') ? 28 : 12;
+    const scale = Math.min((cw - pad) / w, (ch - pad) / h, 1.4);
+    iframe.style.width = w + 'px';
+    iframe.style.height = h + 'px';
+    iframe.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  });
+}
+window.addEventListener('resize', scaleLiveFrames);
+
+function openLivePreview(url, name, resolution, isRemote, themeName, repoUrl) {
+  const [w, h] = parseRes(resolution, 480, 180);
+  document.getElementById('modalTitle').textContent = `Live Preview · ${name}`;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-live-wrap">
+      <iframe class="live-frame" src="${esc(url)}" data-w="${w}" data-h="${h}" tabindex="-1"></iframe>
+      <span class="live-tag">LIVE</span>
+    </div>`;
+  document.getElementById('modalActions').innerHTML = isRemote
+    ? `<button class="btn-primary" onclick="installTheme('${esc(themeName)}', this)">Install</button>
+       <a class="btn" href="${esc(repoUrl)}" target="_blank" rel="noreferrer">Source</a>`
+    : `<button class="btn-primary" onclick="copyUrl('${esc(url)}')">Copy URL</button>
+       <a class="btn" href="${esc(url)}" target="_blank" rel="noreferrer">Open in New Tab</a>`;
+  document.getElementById('previewModal').classList.add('open');
+  requestAnimationFrame(scaleLiveFrames);
+}
+
+function closePreview() {
+  document.getElementById('previewModal').classList.remove('open');
+  document.getElementById('modalBody').innerHTML = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
+
+function renderInstalled() {
+  const grid = document.getElementById('installedGrid');
+  if (!installedThemes.length) {
+    grid.innerHTML = '<div class="empty">No widgets installed yet.</div>';
+    return;
+  }
+  grid.innerHTML = installedThemes.map(t => {
+    const url = `${BASE}/widget?theme=${encodeURIComponent(t.name)}`;
+    const [w, h] = parseRes(t.resolution, 480, 180);
+    const displayName = t.displayName || t.name;
+    return `
+      <div class="card">
+        <div class="thumb-wrap live-thumb" onclick="openLivePreview('${esc(url)}', '${esc(displayName)}', '${esc(t.resolution || '')}', false, '${esc(t.name)}', '')">
+          <iframe class="live-frame" src="${esc(url)}" data-w="${w}" data-h="${h}" loading="lazy" tabindex="-1"></iframe>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <div class="card-top">
+          <h3 class="card-title">${esc(displayName)}</h3>
+          <span class="badge installed">v${esc(t.version || '1.0.0')}</span>
+        </div>
+        <div class="meta">
+          <span>By: ${esc(t.author || 'Unknown')}</span>
+          <span>Size: ${esc(t.resolution || '1920x1080')}</span>
+        </div>
+        <div class="actions-stack">
+          <div class="actions-row">
+            <button class="btn-primary" onclick="copyUrl('${esc(url)}')">Copy URL</button>
+          </div>
+          <div class="actions-row-3">
+            <a class="btn" href="/widget?theme=${encodeURIComponent(t.name)}" target="_blank">Preview</a>
+            <button onclick="openFolder('${esc(t.name)}')">Folder</button>
+            <button class="btn-danger" onclick="deleteTheme('${esc(t.name)}')">${t.name === 'default' ? 'Reset' : 'Delete'}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  requestAnimationFrame(scaleLiveFrames);
+}
+
+function renderGithub() {
+  const grid = document.getElementById('githubGrid');
+  if (!githubThemes.length) {
+    grid.innerHTML = '<div class="empty">No widgets found on GitHub.</div>';
+    return;
+  }
+  const installedSet = new Set(installedThemes.map(t => t.name));
+  const available = githubThemes.filter(t => !installedSet.has(t.name));
+  if (!available.length) {
+    grid.innerHTML = '<div class="empty">All available widgets are already installed.</div>';
+    return;
+  }
+  grid.innerHTML = available.map(t => {
+    const previewUrl = `/widget-remote?name=${encodeURIComponent(t.name)}`;
+    const [w, h] = parseRes(t.resolution, 480, 180);
+    const displayName = t.displayName || t.name;
+    return `
+      <div class="card">
+        <div class="thumb-wrap live-thumb" onclick="openLivePreview('${esc(previewUrl)}', '${esc(displayName)}', '${esc(t.resolution || '')}', true, '${esc(t.name)}', '${esc(t.repoUrl)}')">
+          <iframe class="live-frame" src="${esc(previewUrl)}" data-w="${w}" data-h="${h}" loading="lazy" tabindex="-1"></iframe>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <div class="card-top">
+          <h3 class="card-title">${esc(displayName)}</h3>
+          <span class="badge">v${esc(t.version || '1.0.0')}</span>
+        </div>
+        <div class="meta">
+          <span>By: ${esc(t.author || 'Unknown')}</span>
+          <span>Size: ${esc(t.resolution || '1920x1080')}</span>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" id="dl-${esc(t.name)}" onclick="installTheme('${esc(t.name)}', this)">Install</button>
+          <button onclick="openLivePreview('${esc(previewUrl)}', '${esc(displayName)}', '${esc(t.resolution || '')}', true, '${esc(t.name)}', '${esc(t.repoUrl)}')">Preview</button>
+          <a class="btn" href="${esc(t.repoUrl)}" target="_blank" rel="noreferrer">Source</a>
+        </div>
+      </div>`;
+  }).join('');
+  requestAnimationFrame(scaleLiveFrames);
+}
+
+async function loadGithubThemes(clearCache = false) {
+  const grid = document.getElementById('githubGrid');
+  grid.innerHTML = '<div class="empty">Loading widgets from GitHub...</div>';
+  try {
+    if (clearCache) await fetch('/api/refresh');
+    const res = await fetch('/widgets?api=github');
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Failed to fetch');
+    githubThemes = data.themes || [];
+    renderGithub();
+  } catch (err) {
+    grid.innerHTML = `<div class="empty">Failed to load GitHub widgets: ${esc(err.message)}</div>`;
+  }
+}
+
+async function installTheme(name, btn) {
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Installing...';
+  try {
+    const res = await fetch(`/widgets?action=download&name=${encodeURIComponent(name)}`);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Download failed');
+    showToast(`Installed widget "${name}"`);
+    closePreview();
+    await reloadInstalled();
+  } catch (err) {
+    showToast(`Error: ${err.message}`);
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+
+async function deleteTheme(name) {
+  const msg = name === 'default' ? 'Reset default widget to latest from GitHub?' : `Delete widget "${name}"?`;
+  if (!confirm(msg)) return;
+  try {
+    const res = await fetch(`/widgets?action=delete&name=${encodeURIComponent(name)}`);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Delete failed');
+    showToast(name === 'default' ? 'Reset default widget' : `Deleted "${name}"`);
+    await reloadInstalled();
+  } catch (err) {
+    showToast(`Error: ${err.message}`);
+  }
+}
+
+async function openFolder(name) {
+  await fetch(`/widgets?action=open&name=${encodeURIComponent(name)}`);
+}
+
+async function copyUrl(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('Copied URL to clipboard');
+  } catch {
+    prompt('Copy URL:', url);
+  }
+}
+
+document.getElementById('refreshBtn').addEventListener('click', () => loadGithubThemes(true));
+document.getElementById('openRootBtn').addEventListener('click', () => openFolder('default'));
+
+reloadInstalled();
+loadGithubThemes(false);
+</script>
+</body>
+</html>
