@@ -584,10 +584,10 @@
           <div class="actions-row">
             <button class="btn-primary" onclick="copyUrl('${esc(url)}')">Copy URL</button>
           </div>
-          <div class="actions-row-3">
+          <div class="${t.name === 'default' ? 'actions-row' : 'actions-row-3'}">
             <a class="btn" href="/widget/${encodeURIComponent(t.name)}/" target="_blank">Preview</a>
             <button onclick="openFolder('${esc(t.name)}')">Folder</button>
-            <button class="btn-danger" onclick="deleteTheme('${esc(t.name)}')">${t.name === 'default' ? 'Reset' : 'Delete'}</button>
+            ${t.name === 'default' ? '' : `<button class="btn-danger" onclick="deleteTheme('${esc(t.name)}')">Delete</button>`}
           </div>
         </div>
       </div>`;
